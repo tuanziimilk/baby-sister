@@ -45,10 +45,11 @@ git init && git add -A && git commit -m "init: Google 算法更新监控" && git
 
 ### 4. 看板（可选，想在手机上看就配）
 
-仓库 → Settings → Pages → Source 选 `Deploy from a branch` → `main` / `/ (root)` → Save。
-一两分钟后访问 `https://<你的用户名>.github.io/<仓库名>/dashboard.html`。
+**已开启**，直接访问：https://tuanziimilk.github.io/baby-sister/
 
-私有仓库的 Pages 需要 GitHub Pro。不想付费就用本地方式：定期 `git pull`，然后双击 `dashboard.html`。
+每次 Actions 检测到变化并提交后，Pages 会自动重新发布，网址上看到的就是最新数据。
+
+注意：仓库改成 private 后 Pages 需要 GitHub Pro。不用在线看板的话，本地 `git pull` 后双击 `dashboard.html` 效果一样。
 
 ## 本地手动跑
 

@@ -1,5 +1,5 @@
 window.__GSC_DATA = {
- "generated_at": "2026-08-31T14:45:05.507439+00:00",
+ "generated_at": "2026-08-31T15:00:04.668767+00:00",
  "source": "https://status.search.google.com/incidents.json",
  "product_filter": "Ranking",
  "incidents": [
