@@ -1,0 +1,41 @@
+name: Google 搜索算法更新监控
+
+on:
+  schedule:
+    # 每天 01:00 UTC = 北京时间 09:00
+    # 想改成一周一次：换成 '0 1 * * 1'（每周一 09:00 北京时间）
+    - cron: '0 1 * * *'
+  workflow_dispatch:        # 支持在 Actions 页面手动点一次
+
+permissions:
+  contents: write           # 允许把 data.json / history.jsonl 提交回仓库
+
+concurrency:
+  group: gsc-monitor
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 扫描并检测变化
+        id: scan
+        env:
+          LARK_WEBHOOK: ${{ secrets.LARK_WEBHOOK }}
+          LARK_SECRET: ${{ secrets.LARK_SECRET }}
+        run: python collect.py
+
+      - name: 提交数据变化
+        if: steps.scan.outputs.changed == 'true'
+        run: |
+          git config user.name  "gsc-monitor"
+          git config user.email "actions@github.com"
+          git add data.json data.js state.json history.jsonl
+          git commit -m "chore: 更新搜索状态数据 $(date -u '+%Y-%m-%d %H:%M UTC')"
+          git push

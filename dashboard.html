@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google 搜索算法更新监控台</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --panel-2:#fbfcfd; --line:#e3e6eb;
+  --tx:#141821; --tx-2:#5b6472; --tx-3:#8b94a3;
+  --core:#3b6ef5; --spam:#e0752a; --discover:#8b5cf6; --outage:#dc3d51; --ok:#1a9c6a;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.12);
+}
+:root:not([data-theme=light]){}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#0e1117; --panel:#161a22; --panel-2:#1b2029; --line:#262c37;
+    --tx:#e7ebf2; --tx-2:#9aa4b4; --tx-3:#6b7484;
+    --core:#6b93ff; --spam:#f0954a; --discover:#a78bfa; --outage:#f2617a; --ok:#3ecf8e;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme=dark]{
+  --bg:#0e1117; --panel:#161a22; --panel-2:#1b2029; --line:#262c37;
+  --tx:#e7ebf2; --tx-2:#9aa4b4; --tx-3:#6b7484;
+  --core:#6b93ff; --spam:#f0954a; --discover:#a78bfa; --outage:#f2617a; --ok:#3ecf8e;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 20px 80px}
+a{color:inherit}
+
+/* header */
+header{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:21px;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--tx-2);font-size:13px}
+.sub b{color:var(--tx);font-weight:600}
+.hspace{flex:1}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--tx-2);border-radius:8px;
+  padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.btn:hover{color:var(--tx);border-color:var(--tx-3)}
+
+/* hero */
+.hero{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;
+  box-shadow:var(--shadow);display:flex;gap:20px;align-items:center;margin-bottom:14px}
+.hero .dot{width:12px;height:12px;border-radius:50%;flex:none;position:relative}
+.hero .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;opacity:.22;background:inherit}
+.hero.live .dot{background:var(--spam);animation:pulse 2s infinite}
+.hero.calm .dot{background:var(--ok)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h2{margin:0;font-size:16px;font-weight:600}
+.hero p{margin:3px 0 0;color:var(--tx-2);font-size:13px}
+.hero .since{margin-left:auto;text-align:right;flex:none}
+.hero .since .n{font-size:26px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hero .since .l{font-size:11.5px;color:var(--tx-3);letter-spacing:.04em}
+
+/* products */
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+@media(max-width:640px){.prods{grid-template-columns:repeat(2,1fr)}}
+.prod{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px 14px;display:flex;
+  align-items:center;gap:9px}
+.prod i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.prod.bad i{background:var(--outage)}
+.prod .nm{font-weight:600;font-size:13.5px}
+.prod .st{margin-left:auto;font-size:11.5px;color:var(--tx-3)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:26px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 15px}
+.stat .n{font-size:23px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat .l{font-size:11.5px;color:var(--tx-3);margin-top:1px}
+
+/* section */
+h3{font-size:13px;font-weight:650;color:var(--tx-2);letter-spacing:.06em;text-transform:uppercase;
+  margin:0 0 12px}
+
+/* gantt */
+.gantt{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px 12px;
+  box-shadow:var(--shadow);margin-bottom:28px;overflow-x:auto}
+.gantt .inner{min-width:640px}
+.grow{display:grid;grid-template-columns:132px 1fr;align-items:center;gap:12px;height:30px}
+.grow .lb{font-size:12px;color:var(--tx-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.track{position:relative;height:9px;background:var(--panel-2);border-radius:5px;border:1px solid var(--line)}
+.bar{position:absolute;top:-1px;height:9px;border-radius:5px;min-width:5px}
+.axis{display:grid;grid-template-columns:132px 1fr;gap:12px;margin-top:6px}
+.axis .ticks{display:flex;justify-content:space-between;font-size:10.5px;color:var(--tx-3)}
+
+/* filters */
+.bar-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:5px 13px;
+  font-size:12.5px;cursor:pointer;color:var(--tx-2);font-family:inherit}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+
+/* list */
+.item{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:9px;
+  overflow:hidden;transition:border-color .15s}
+.item:hover{border-color:var(--tx-3)}
+.head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.stripe{width:3px;align-self:stretch;border-radius:2px;flex:none;margin:-14px 0;}
+.ttl{font-weight:600;font-size:14.5px}
+.ttl .en{font-weight:400;color:var(--tx-3);font-size:12px;margin-left:7px}
+.meta{font-size:12px;color:var(--tx-2);margin-top:2px;display:flex;gap:10px;flex-wrap:wrap}
+.tag{font-size:10.5px;padding:2px 7px;border-radius:5px;font-weight:600;letter-spacing:.02em;flex:none}
+.right{margin-left:auto;text-align:right;flex:none;display:flex;align-items:center;gap:14px}
+.dur{font-size:12px;color:var(--tx-2);font-variant-numeric:tabular-nums}
+.caret{color:var(--tx-3);font-size:11px;transition:transform .18s}
+.item.open .caret{transform:rotate(90deg)}
+.body{display:none;padding:2px 16px 16px 31px;border-top:1px solid var(--line);margin-top:-1px}
+.item.open .body{display:block}
+.upd{position:relative;padding:11px 0 11px 20px}
+.upd::before{content:"";position:absolute;left:3px;top:17px;width:7px;height:7px;border-radius:50%;
+  background:var(--tx-3);outline:3px solid var(--panel)}
+.upd:not(:last-child)::after{content:"";position:absolute;left:6.2px;top:24px;bottom:-4px;width:1px;background:var(--line)}
+.upd .w{font-size:11.5px;color:var(--tx-3);font-variant-numeric:tabular-nums}
+.upd .t{font-size:13px;color:var(--tx);margin-top:2px}
+.upd .t a{color:var(--core)}
+.new{background:var(--spam);color:#fff;font-size:10px;padding:2px 6px;border-radius:5px;font-weight:700}
+footer{margin-top:32px;font-size:12px;color:var(--tx-3);text-align:center}
+footer a{color:var(--tx-2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>Google 搜索算法更新监控台</h1>
+    <div class="sub">数据源 <a href="https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history" target="_blank">Search Status Dashboard</a>
+      · 上次扫描 <b id="scanAt">—</b> · 下次 <b id="nextAt">—</b></div>
+  </div>
+  <div class="hspace"></div>
+  <button class="btn" id="themeBtn">切换主题</button>
+</header>
+
+<div class="hero" id="hero">
+  <span class="dot"></span>
+  <div>
+    <h2 id="heroTitle">—</h2>
+    <p id="heroDesc">—</p>
+  </div>
+  <div class="since">
+    <div class="n" id="sinceN">—</div>
+    <div class="l">距上次更新（天）</div>
+  </div>
+</div>
+
+<div class="prods" id="prods"></div>
+
+<div class="stats" id="stats"></div>
+
+<h3>滚动周期时间轴</h3>
+<div class="gantt"><div class="inner" id="gantt"></div></div>
+
+<h3>更新记录</h3>
+<div class="bar-row" id="filters"></div>
+<div id="list"></div>
+
+<footer>
+  所有时间均已转换为本机所在时区 · 采集器每次运行写入同目录 <code>data.json</code>，本页自动读取；读不到时回退到内嵌的示例数据
+</footer>
+</div>
+
+<script src="data.js" onerror="void 0"></script>
+<script>
+const DEMO=[{"id":"LEubPCm2octf2uMqCFKE","desc":"August 2026 spam update","begin":"2026-08-18T16:27:00+00:00","end":"2026-08-21T08:49:00+00:00","modified":"2026-08-21T08:50:34+00:00","impact":"SERVICE_INFORMATION","severity":"low","product":"Ranking","uri":"https://status.search.google.com/incidents/LEubPCm2octf2uMqCFKE","updates":[{"when":"2026-08-21T08:49:58+00:00","text":"The rollout was complete as of August 21, 2026.","status":"AVAILABLE"},{"when":"2026-08-18T16:28:47+00:00","text":"Released the August 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take a few days to complete.","status":"SERVICE_INFORMATION"}],"zh":"2026 年 8 月垃圾内容更新"},{"id":"YUX1peHev5a4fkxLDiUQ","desc":"June 2026 spam update","begin":"2026-06-24T16:00:00+00:00","end":"2026-06-26T17:00:00+00:00","modified":"2026-06-26T17:58:18+00:00","impact":"SERVICE_INFORMATION","severity":"low","product":"Ranking","uri":"https://status.search.google.com/incidents/YUX1peHev5a4fkxLDiUQ","updates":[{"when":"2026-06-26T17:58:02+00:00","text":"The rollout was complete as of June 26, 2026.","status":"AVAILABLE"},{"when":"2026-06-24T16:03:11+00:00","text":"Released the June 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take a few days to complete.","status":"SERVICE_INFORMATION"}],"zh":"2026 年 6 月垃圾内容更新"},{"id":"wdAXJk6LRRihEjpzEeWE","desc":"May 2026 core update","begin":"2026-05-21T15:40:00+00:00","end":"2026-06-02T12:40:00+00:00","modified":"2026-06-02T12:44:24+00:00","impact":"SERVICE_INFORMATION","severity":"low","product":"Ranking","uri":"https://status.search.google.com/incidents/wdAXJk6LRRihEjpzEeWE","updates":[{"when":"2026-06-02T12:43:57+00:00","text":"The rollout was complete as of June 2, 2026.","status":"AVAILABLE"},{"when":"2026-05-21T15:43:28+00:00","text":"Released the May 2026 core update <https://developers.google.com/search/updates/core-updates>. The rollout may take up to 2 weeks to complete.","status":"SERVICE_INFORMATION"}],"zh":"2026 年 5 月核心更新"},{"id":"7eTbAa2jWdToLkraZj5y","desc":"March 2026 core update","begin":"2026-03-27T09:00:00+00:00","end":"2026-04-08T13:00:00+00:00","modified":"2026-04-08T13:12:36+00:00","impact":"SERVICE_INFORMATION","severity":"low","product":"Ranking","uri":"https://status.search.google.com/incidents/7eTbAa2jWdToLkraZj5y","updates":[{"when":"2026-04-08T13:12:36+00:00","text":"The rollout was complete as of April 8, 2026.","status":"AVAILABLE"},{"when":"2026-03-27T09:14:16+00:00","text":"Released the March 2026 core update <https://developers.google.com/search/updates/core-updates>. The rollout may take up to 2 weeks to complete.","status":"SERVICE_INFORMATION"}],"zh":"2026 年 3 月核心更新"},{"id":"VbnSXAH4SmEcxPtx4YSD","desc":"March 2026 spam update","begin":"2026-03-24T19:00:00+00:00","end":"2026-03-25T14:30:00+00:00","modified":"2026-03-25T14:39:46+00:00","impact":"SERVICE_INFORMATION","severity":"low","product":"Ranking","uri":"https://status.search.google.com/incidents/VbnSXAH4SmEcxPtx4YSD","updates":[{"when":"2026-03-25T14:39:33+00:00","text":"The rollout was complete as of March 25, 2026.","status":"AVAILABLE"},{"when":"2026-03-24T19:18:08+00:00","text":"Released the March 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take a few days to complete.","status":"SERVICE_INFORMATION"}],"zh":"2026 年 3 月垃圾内容更新"},{"id":"TZF4pLmbzFdoBPP6o3iv","desc":"Serving was experiencing an issue","begin":"2026-02-25T03:55:00+00:00","end":"2026-02-25T04:10:00+00:00","modified":"2026-02-25T06:34:29+00:00","impact":"SERVICE_DISRUPTION","severity":"medium","product":"Serving","uri":"https://status.search.google.com/incidents/TZF4pLmbzFdoBPP6o3iv","updates":[{"when":"2026-02-25T06:34:29+00:00","text":"We fixed the issue with serving search results. There will be no more updates.","status":"AVAILABLE"},{"when":"2026-02-25T06:33:39+00:00","text":"Serving was experiencing an issue.","status":"SERVICE_DISRUPTION"}],"zh":"Serving（结果展示）曾出现故障"},{"id":"mYbNTqV1ytDc2fA8hUz4","desc":"February 2026 Discover update","begin":"2026-02-05T17:00:00+00:00","end":"2026-02-27T10:00:00+00:00","modified":"2026-02-27T10:03:01+00:00","impact":"SERVICE_INFORMATION","severity":"low","product":"Ranking","uri":"https://status.search.google.com/incidents/mYbNTqV1ytDc2fA8hUz4","updates":[{"when":"2026-02-27T10:02:36+00:00","text":"The rollout was complete as of February 27, 2026.","status":"AVAILABLE"},{"when":"2026-02-05T17:03:04+00:00","text":"Released the February 2026 Discover core update <https://developers.google.com/search/blog/2026/02/discover-core-update> for English language users in the US (will look to expand it to all countries and languages in the future). This update is designed to improve the quality of Discover overall. Our guidance about general core updates <https://developers.google.com/search/docs/appearance/core-updates> and Discover <https://developers.google.com/search/docs/appearance/google-discover> applies. The rollout may take up to 2 weeks to complete.","status":"SERVICE_INFORMATION"}],"zh":"2026 年 2 月 Discover 更新"},{"id":"DsirqJ1gpPRgVQeccPRv","desc":"December 2025 core update","begin":"2025-12-11T17:25:00+00:00","end":"2025-12-29T19:00:00+00:00","modified":"2025-12-29T19:05:57+00:00","impact":"SERVICE_INFORMATION","severity":"low","product":"Ranking","uri":"https://status.search.google.com/incidents/DsirqJ1gpPRgVQeccPRv","updates":[{"when":"2025-12-29T19:05:33+00:00","text":"The rollout was complete as of December 29, 2025.","status":"AVAILABLE"},{"when":"2025-12-11T17:25:48+00:00","text":"Released the December 2025 core update <https://developers.google.com/search/updates/core-updates>. The rollout may take up to 3 weeks to complete.","status":"SERVICE_INFORMATION"}],"zh":"2025 年 12 月核心更新"},{"id":"pW6WN7Ymo49q7z8pKk9w","desc":"Serving is experiencing an ongoing issue","begin":"2025-10-03T20:00:00+00:00","end":"2025-10-06T20:40:00+00:00","modified":"2025-10-06T20:40:37+00:00","impact":"SERVICE_DISRUPTION","severity":"medium","product":"Serving","uri":"https://status.search.google.com/incidents/pW6WN7Ymo49q7z8pKk9w","updates":[{"when":"2025-10-06T20:40:14+00:00","text":"The issue with serving has resolved itself. There will be no more updates.","status":"AVAILABLE"},{"when":"2025-10-04T19:22:50+00:00","text":"We've identified an issue with serving and have been working on a fix. The next update will be within 48 hours.","status":"SERVICE_DISRUPTION"},{"when":"2025-10-03T21:21:11+00:00","text":"There's an ongoing data center issue that may impact serving of some pages in some locales. We're working on identifying the root cause. The next update will be within 24 hours.","status":"SERVICE_DISRUPTION"}],"zh":"Serving（结果展示）正在发生故障"},{"id":"a7Aainy6E9rZsmfq82xt","desc":"August 2025 spam update","begin":"2025-08-26T16:00:00+00:00","end":"2025-09-22T07:00:00+00:00","modified":"2025-09-22T06:14:57+00:00","impact":"SERVICE_INFORMATION","severity":"low","product":"Ranking","uri":"https://status.search.google.com/incidents/a7Aainy6E9rZsmfq82xt","updates":[{"when":"2025-09-22T06:14:22+00:00","text":"The rollout was complete as of September 22, 2025.","status":"AVAILABLE"},{"when":"2025-08-26T16:02:38+00:00","text":"Released the August 2025 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take a few weeks to complete.","status":"SERVICE_INFORMATION"}],"zh":"2025 年 8 月垃圾内容更新"}];
+
+let NOW = new Date();
+let SCAN_AT = null;          // 采集器写入的扫描时间，无则用打开页面的时间
+const DAY = 86400000;
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = d => d.toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
+const fmtD = d => d.toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit'});
+
+function kind(x){
+  const s = x.desc.toLowerCase();
+  if (x.impact === 'SERVICE_DISRUPTION') return {k:'outage', n:'服务故障', c:'var(--outage)'};
+  if (s.includes('core')) return {k:'core', n:'核心更新', c:'var(--core)'};
+  if (s.includes('spam')) return {k:'spam', n:'垃圾内容', c:'var(--spam)'};
+  if (s.includes('discover')) return {k:'discover', n:'Discover', c:'var(--discover)'};
+  return {k:'other', n:'其他', c:'var(--tx-3)'};
+}
+const linkify = t => esc(t).replace(/&lt;(https?:\/\/[^&\s]+)&gt;/g,(m,u)=>` <a href="${u}" target="_blank">[文档]</a>`);
+
+let DATA = DEMO, FILTER = 'all';
+
+function render(){
+  const rows = DATA.map(x => {
+    const b = new Date(x.begin), e = x.end ? new Date(x.end) : null;
+    return {...x, b, e, live: !e, days: ((e||NOW) - b)/DAY, kd: kind(x)};
+  }).sort((p,q)=>q.b-p.b);
+
+  // hero
+  const live = rows.filter(r=>r.live);
+  const last = rows[0];
+  const hero = document.getElementById('hero');
+  hero.className = 'hero ' + (live.length ? 'live' : 'calm');
+  document.getElementById('heroTitle').textContent = live.length
+    ? `进行中：${live.map(r=>r.zh).join('、')}`
+    : '当前没有进行中的更新或故障';
+  document.getElementById('heroDesc').textContent = last
+    ? `最近一条：${last.zh}，${fmtD(last.b)} 开始，${last.e?`${fmtD(last.e)} 完成，历时 ${last.days.toFixed(1)} 天`:'仍在滚动'}`
+    : '';
+  document.getElementById('sinceN').textContent = last ? Math.floor((NOW-(last.e||last.b))/DAY) : '—';
+
+  // products
+  const P = ['Crawling','Indexing','Ranking','Serving'];
+  const PZ = {Crawling:'抓取',Indexing:'索引',Ranking:'排名',Serving:'展示'};
+  document.getElementById('prods').innerHTML = P.map(p=>{
+    const bad = live.some(r=>r.product===p);
+    const l = rows.find(r=>r.product===p);
+    return `<div class="prod${bad?' bad':''}"><i></i><div><div class="nm">${PZ[p]} <span style="color:var(--tx-3);font-weight:400;font-size:11px">${p}</span></div></div>
+      <span class="st">${bad?'进行中':(l?`${Math.floor((NOW-(l.e||l.b))/DAY)} 天前`:'无记录')}</span></div>`;
+  }).join('');
+
+  // stats
+  const y = rows.filter(r=>(NOW-r.b)/DAY<=365);
+  const done = rows.filter(r=>r.e);
+  const st = [
+    [y.length, '近 12 个月事件数'],
+    [y.filter(r=>r.kd.k==='core').length, '近 12 个月核心更新'],
+    [(done.reduce((s,r)=>s+r.days,0)/done.length).toFixed(1), '平均滚动天数'],
+    [Math.max(...done.map(r=>r.days)).toFixed(1), '最长滚动天数'],
+  ];
+  document.getElementById('stats').innerHTML = st.map(([n,l])=>
+    `<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+
+  // gantt
+  const t0 = Math.min(...rows.map(r=>r.b)), t1 = +NOW;
+  const span = t1 - t0;
+  document.getElementById('gantt').innerHTML = rows.slice().reverse().map(r=>{
+    const l = (r.b - t0)/span*100, w = Math.max(((r.e||NOW)-r.b)/span*100, .7);
+    return `<div class="grow"><div class="lb" title="${esc(r.zh)}">${esc(r.zh)}</div>
+      <div class="track"><div class="bar" style="left:${l}%;width:${w}%;background:${r.kd.c}"></div></div></div>`;
+  }).join('') + `<div class="axis"><div></div><div class="ticks">
+    <span>${fmtD(new Date(t0))}</span><span>${fmtD(new Date(t0+span/2))}</span><span>今天</span></div></div>`;
+
+  // filters
+  const kinds = [['all','全部'],['core','核心更新'],['spam','垃圾内容'],['discover','Discover'],['outage','服务故障']];
+  document.getElementById('filters').innerHTML = kinds.map(([k,n])=>{
+    const c = k==='all'?rows.length:rows.filter(r=>r.kd.k===k).length;
+    return c ? `<button class="chip${FILTER===k?' on':''}" data-k="${k}">${n} ${c}</button>` : '';
+  }).join('');
+  document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{FILTER=b.dataset.k;render()});
+
+  // list
+  const show = rows.filter(r=>FILTER==='all'||r.kd.k===FILTER);
+  document.getElementById('list').innerHTML = show.map(r=>`
+    <div class="item" data-id="${r.id}">
+      <div class="head">
+        <span class="stripe" style="background:${r.kd.c}"></span>
+        <div>
+          <div class="ttl">${esc(r.zh)}<span class="en">${esc(r.desc)}</span>
+            ${r.live?'<span class="new">进行中</span>':''}</div>
+          <div class="meta">
+            <span class="tag" style="color:${r.kd.c};background:color-mix(in srgb,${r.kd.c} 13%,transparent)">${r.kd.n}</span>
+            <span>${fmtD(r.b)} → ${r.e?fmtD(r.e):'—'}</span>
+            <span>影响 ${r.product}</span>
+          </div>
+        </div>
+        <div class="right"><span class="dur">${r.days.toFixed(1)} 天</span><span class="caret">▶</span></div>
+      </div>
+      <div class="body">
+        ${r.updates.map(u=>`<div class="upd"><div class="w">${fmt(new Date(u.when))}</div>
+          <div class="t">${linkify(u.text)}</div></div>`).join('')}
+        <div style="margin-top:10px"><a href="${r.uri}" target="_blank" style="font-size:12px;color:var(--tx-2)">在 Google 官方页查看 ↗</a></div>
+      </div>
+    </div>`).join('');
+  document.querySelectorAll('.item .head').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('open'));
+
+  const sa = SCAN_AT || NOW;
+  document.getElementById('scanAt').textContent = fmt(sa) + (SCAN_AT ? '' : '（未接采集器，显示本地时间）');
+  document.getElementById('nextAt').textContent = fmt(new Date(+sa + 24*3600*1000));
+}
+
+document.getElementById('themeBtn').onclick = ()=>{
+  const r = document.documentElement;
+  const cur = r.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+  r.setAttribute('data-theme', cur==='dark'?'light':'dark');
+};
+
+// 生产版：采集器写 data.json，本页优先读取它
+function apply(j){
+  if(!j) return false;
+  const list = Array.isArray(j) ? j : j.incidents;
+  if(!list || !list.length) return false;
+  DATA = list;
+  if(j.generated_at) SCAN_AT = new Date(j.generated_at);
+  return true;
+}
+// 1) data.js（双击本地文件也能读）　2) data.json（走 http 时用，更实时）　3) 内嵌示例数据
+apply(window.__GSC_DATA);
+fetch('data.json?t='+Date.now()).then(r=>r.ok?r.json():null)
+  .then(j=>{ if(apply(j)) render(); }).catch(()=>{});
+render();
+</script>
+</body>
+</html>
