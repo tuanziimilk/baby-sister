@@ -120,6 +120,24 @@ h3{font-size:13px;font-weight:650;color:var(--tx-2);letter-spacing:.06em;text-tr
 .upd .t a{color:var(--core)}
 .new{background:var(--spam);color:#fff;font-size:10px;padding:2px 6px;border-radius:5px;font-weight:700}
 footer{margin-top:32px;font-size:12px;color:var(--tx-3);text-align:center}
+/* 手机端 */
+@media(max-width:560px){
+  .wrap{padding:18px 14px 60px}
+  h1{font-size:18px}
+  header{align-items:center}
+  .hero{flex-wrap:wrap;padding:16px 18px;gap:12px;position:relative}
+  .hero .dot{position:absolute;top:22px;left:18px}
+  .hero>div:not(.since){padding-left:20px;width:100%}
+  .hero h2{font-size:15px}
+  .hero .since{margin-left:0;text-align:left;padding-left:20px;display:flex;align-items:baseline;gap:7px}
+  .hero .since .n{font-size:22px}
+  .prod .nm span{display:none}          /* 窄屏只留中文产品名 */
+  .prod .st{white-space:nowrap}
+  .right{gap:8px}
+  .dur{display:none}                    /* 天数在列表里让位给标题 */
+  .ttl .en{display:none}
+  .body{padding-left:16px}
+}
 footer a{color:var(--tx-2)}
 </style>
 </head>
