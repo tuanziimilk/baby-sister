@@ -1,5 +1,24 @@
 [
  {
+  "id": "WLxcJyC6jMWMfryxsKMc",
+  "desc": "November 2026 core update",
+  "begin": "2026-11-10T18:06:00+00:00",
+  "end": null,
+  "modified": "2026-11-10T18:07:10+00:00",
+  "impact": "SERVICE_INFORMATION",
+  "severity": "low",
+  "product": "Ranking",
+  "uri": "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc",
+  "updates": [
+   {
+    "when": "2026-11-10T18:07:10+00:00",
+    "text": "Released the November 2026 core update <https://developers.google.com/search/docs/appearance/core-updates>, which applies globally and to all languages. The rollout may take up to 2 weeks to complete.",
+    "status": "SERVICE_INFORMATION"
+   }
+  ],
+  "zh": "2026 年 11 月核心更新"
+ },
+ {
   "id": "XhUDXP7A67iHCD2kmbVu",
   "desc": "September 2026 spam update",
   "begin": "2026-09-24T16:15:00+00:00",
