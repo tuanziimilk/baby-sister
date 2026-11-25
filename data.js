@@ -1,19 +1,43 @@
 window.__GSC_DATA = {
- "generated_at": "2026-11-11T07:33:56.311388+00:00",
+ "generated_at": "2026-11-25T09:39:07.938259+00:00",
  "source": "https://status.search.google.com/incidents.json",
  "product_filter": "Ranking",
  "incidents": [
   {
+   "id": "AXrqxXXdtSjj3672ux7X",
+   "desc": "December 2026 core update",
+   "begin": "2026-11-24T15:02:00+00:00",
+   "end": null,
+   "modified": "2026-11-24T15:03:11+00:00",
+   "impact": "SERVICE_INFORMATION",
+   "severity": "low",
+   "product": "Ranking",
+   "uri": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
+   "updates": [
+    {
+     "when": "2026-11-24T15:03:11+00:00",
+     "text": "Preannounced the December 2026 core update, which focuses on multiple improvements to how our systems understand and rank relevant content (including for longer and more complex questions), as well as improving personalized results for people who have personalization turned on. This core update applies to all locations and languages where Google Search is available, and our guidance about general core updates <https://developers.google.com/search/docs/appearance/core-updates> applies. This update is scheduled to be released in December 2026.",
+     "status": "SERVICE_INFORMATION"
+    }
+   ],
+   "zh": "2026 年 12 月核心更新"
+  },
+  {
    "id": "WLxcJyC6jMWMfryxsKMc",
    "desc": "November 2026 core update",
    "begin": "2026-11-10T18:06:00+00:00",
-   "end": null,
-   "modified": "2026-11-10T18:07:10+00:00",
+   "end": "2026-11-24T14:03:00+00:00",
+   "modified": "2026-11-24T14:38:00+00:00",
    "impact": "SERVICE_INFORMATION",
    "severity": "low",
    "product": "Ranking",
    "uri": "https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc",
    "updates": [
+    {
+     "when": "2026-11-24T14:03:26+00:00",
+     "text": "The rollout was complete as of November 24, 2026.",
+     "status": "AVAILABLE"
+    },
     {
      "when": "2026-11-10T18:07:10+00:00",
      "text": "Released the November 2026 core update <https://developers.google.com/search/docs/appearance/core-updates>, which applies globally and to all languages. The rollout may take up to 2 weeks to complete.",
