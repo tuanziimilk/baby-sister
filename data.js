@@ -1,8 +1,27 @@
 window.__GSC_DATA = {
- "generated_at": "2026-11-25T09:39:07.938259+00:00",
+ "generated_at": "2026-12-08T11:42:37.574202+00:00",
  "source": "https://status.search.google.com/incidents.json",
  "product_filter": "Ranking",
  "incidents": [
+  {
+   "id": "heo3hA3QQ3rnMjqxFW5z",
+   "desc": "December 2026 spam update",
+   "begin": "2026-12-08T08:29:00+00:00",
+   "end": null,
+   "modified": "2026-12-08T08:29:34+00:00",
+   "impact": "SERVICE_INFORMATION",
+   "severity": "low",
+   "product": "Ranking",
+   "uri": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
+   "updates": [
+    {
+     "when": "2026-12-08T08:29:34+00:00",
+     "text": "Released the December 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take up to a week to complete.",
+     "status": "SERVICE_INFORMATION"
+    }
+   ],
+   "zh": "2026 年 12 月垃圾内容更新"
+  },
   {
    "id": "AXrqxXXdtSjj3672ux7X",
    "desc": "December 2026 core update",
