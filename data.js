@@ -1,5 +1,5 @@
 window.__GSC_DATA = {
- "generated_at": "2026-12-08T11:42:37.574202+00:00",
+ "generated_at": "2026-12-10T15:08:19.162755+00:00",
  "source": "https://status.search.google.com/incidents.json",
  "product_filter": "Ranking",
  "incidents": [
@@ -7,13 +7,18 @@ window.__GSC_DATA = {
    "id": "heo3hA3QQ3rnMjqxFW5z",
    "desc": "December 2026 spam update",
    "begin": "2026-12-08T08:29:00+00:00",
-   "end": null,
-   "modified": "2026-12-08T08:29:34+00:00",
+   "end": "2026-12-09T12:45:00+00:00",
+   "modified": "2026-12-09T12:43:26+00:00",
    "impact": "SERVICE_INFORMATION",
    "severity": "low",
    "product": "Ranking",
    "uri": "https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z",
    "updates": [
+    {
+     "when": "2026-12-09T12:43:06+00:00",
+     "text": "The rollout was complete as of December 9, 2026.",
+     "status": "AVAILABLE"
+    },
     {
      "when": "2026-12-08T08:29:34+00:00",
      "text": "Released the December 2026 spam update <https://developers.google.com/search/docs/appearance/spam-updates>, which applies globally and to all languages. The rollout may take up to a week to complete.",
