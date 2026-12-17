@@ -1,5 +1,24 @@
 [
  {
+  "id": "fU879N8NogSGvAqh2dqp",
+  "desc": "January 2027 core update",
+  "begin": "2026-12-16T18:00:00+00:00",
+  "end": null,
+  "modified": "2026-12-16T22:51:06+00:00",
+  "impact": "SERVICE_INFORMATION",
+  "severity": "low",
+  "product": "Ranking",
+  "uri": "https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp",
+  "updates": [
+   {
+    "when": "2026-12-16T22:51:05+00:00",
+    "text": "Preannounced the January 2027 core update, which focuses on improving how our systems evaluate content, including freshness, especially when people ask longer, more complex questions. This core update applies to all locations and languages where Google Search is available, and our guidance about general core updates <https://developers.google.com/search/docs/appearance/core-updates> applies. This update is scheduled to be released in January 2027.",
+    "status": "SERVICE_INFORMATION"
+   }
+  ],
+  "zh": "2027 年 1 月核心更新"
+ },
+ {
   "id": "heo3hA3QQ3rnMjqxFW5z",
   "desc": "December 2026 spam update",
   "begin": "2026-12-08T08:29:00+00:00",
@@ -28,12 +47,17 @@
   "desc": "December 2026 core update",
   "begin": "2026-11-24T15:02:00+00:00",
   "end": null,
-  "modified": "2026-11-24T15:03:11+00:00",
+  "modified": "2026-12-16T16:35:47+00:00",
   "impact": "SERVICE_INFORMATION",
   "severity": "low",
   "product": "Ranking",
   "uri": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
   "updates": [
+   {
+    "when": "2026-12-16T16:35:47+00:00",
+    "text": "Released the December 2026 core update on December 2, 2026. This core update applies to all locations and languages where Google Search is available. Our guidance about general core updates <https://developers.google.com/search/updates/core-updates> applies. The rollout may take up to 3 weeks to complete.",
+    "status": "SERVICE_INFORMATION"
+   },
    {
     "when": "2026-11-24T15:03:11+00:00",
     "text": "Preannounced the December 2026 core update, which focuses on multiple improvements to how our systems understand and rank relevant content (including for longer and more complex questions), as well as improving personalized results for people who have personalization turned on. This core update applies to all locations and languages where Google Search is available, and our guidance about general core updates <https://developers.google.com/search/docs/appearance/core-updates> applies. This update is scheduled to be released in December 2026.",
