@@ -1,5 +1,5 @@
 window.__GSC_DATA = {
- "generated_at": "2026-12-17T06:56:21.571003+00:00",
+ "generated_at": "2026-12-19T05:57:58.972519+00:00",
  "source": "https://status.search.google.com/incidents.json",
  "product_filter": "Ranking",
  "incidents": [
@@ -50,13 +50,18 @@ window.__GSC_DATA = {
    "id": "AXrqxXXdtSjj3672ux7X",
    "desc": "December 2026 core update",
    "begin": "2026-11-24T15:02:00+00:00",
-   "end": null,
-   "modified": "2026-12-16T16:35:47+00:00",
+   "end": "2026-12-18T10:10:00+00:00",
+   "modified": "2026-12-18T10:10:19+00:00",
    "impact": "SERVICE_INFORMATION",
    "severity": "low",
    "product": "Ranking",
    "uri": "https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X",
    "updates": [
+    {
+     "when": "2026-12-18T10:09:53+00:00",
+     "text": "The rollout was complete as of December 18, 2026. If you'd like to submit feedback on this update <https://developers.google.com/search/docs/ranking/submit-feedback>, include this hashtag in your submission: #December2026CoreUpdate.",
+     "status": "AVAILABLE"
+    },
     {
      "when": "2026-12-16T16:35:47+00:00",
      "text": "Released the December 2026 core update on December 2, 2026. This core update applies to all locations and languages where Google Search is available. Our guidance about general core updates <https://developers.google.com/search/updates/core-updates> applies. The rollout may take up to 3 weeks to complete.",
